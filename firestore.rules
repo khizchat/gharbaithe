@@ -16,6 +16,13 @@ service cloud.firestore {
       allow read: if signed() && (request.auth.uid == id || admin());
       allow write: if signed() && request.auth.uid == id;
     }
+    match /messages/{id} {
+      allow read: if admin() || (signed() && resource.data.uid == request.auth.uid);
+      allow create: if signed() && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && ((request.resource.data.uid == request.auth.uid && request.resource.data.from == 'customer')
+          || (admin() && request.resource.data.from == 'admin'));
+    }
     match /partners/{id} {
       allow read: if resource.data.status == 'approved' || (signed() && request.auth.uid == id) || admin();
       allow create, update: if admin() || (signed() && request.auth.uid == id
