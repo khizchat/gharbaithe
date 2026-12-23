@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signed() { return request.auth != null; }
+    function admin() { return signed() && exists(/databases/$(db)/documents/admins/$(request.auth.uid)); }
+
+    match /admins/{id} {
+      allow read: if signed() && request.auth.uid == id;
+    }
+    match /locations/{id} {
+      allow read: if (signed() && request.auth.uid == id)
+        || get(/databases/$(db)/documents/partners/$(id)).data.status == 'approved';
+      allow write: if signed() && request.auth.uid == id;
+    }
+    match /profiles/{id} {
+      allow read: if signed() && (request.auth.uid == id || admin());
+      allow write: if signed() && request.auth.uid == id;
+    }
+    match /partners/{id} {
+      allow read: if resource.data.status == 'approved' || (signed() && request.auth.uid == id) || admin();
+      allow create, update: if admin() || (signed() && request.auth.uid == id
+        && request.resource.data.status == 'pending'
+        && request.resource.data.phone.matches('03[0-9]{9}')
+        && request.resource.data.pic.size() < 400000);
+      allow delete: if admin();
+    }
+    match /bookings/{id} {
+      allow create: if signed() && request.resource.data.customerId == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.discount in [0, 10, 20, 30]
+        && get(/databases/$(db)/documents/partners/$(request.resource.data.workerId)).data.status == 'approved';
+      allow read: if admin() || (signed() && (resource.data.customerId == request.auth.uid || resource.data.workerId == request.auth.uid));
+      allow update: if signed() && resource.data.customerId == request.auth.uid
+        && resource.data.status in ['new','accepted']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lat','lng']);
+      allow update: if signed() && resource.data.workerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['accepted','done','declined'];
+    }
+  }
+}
