@@ -350,17 +350,26 @@ let shop;
 const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 async function poster(w){
  const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1240;c.height=1754;
- const box=(X,Y,W,H,f)=>{x.fillStyle=f;x.fillRect(X,Y,W,H)};
- const text=(t,y,size,color,weight=700)=>{x.fillStyle=color;x.textAlign="center";x.font=`${weight} ${size}px Poppins,Arial,sans-serif`;x.fillText(t,620,y,1120)};
- box(0,0,1240,1754,"#fff");box(0,0,1240,330,"#0b2457");box(0,330,1240,14,"#e85d00");
- text("GharBaithe",95,52,"#ff7a1a");text(w.name,200,86,"#fff");text(w.cat,280,44,"#fff",500);
- const p=await img(w.pic),k=Math.max(1080/p.width,500/p.height),sw=1080/k,sh=500/k;
- x.drawImage(p,(p.width-sw)/2,(p.height-sh)/2,sw,sh,80,385,1080,500);
- text("Call: "+w.phone,965,58,"#0b2457");
- let line="",y=1025;for(const word of [w.address,w.town,w.city].join(", ").split(" ")){if(line&&line.length+word.length>58){text(line,y,32,"#475467",500);y+=44;line=""}line+=(line?" ":"")+word}text(line,y,32,"#475467",500);
- x.imageSmoothingEnabled=false;x.drawImage(await img(QR),395,1160,450,450);
- text("Scan to download the GharBaithe app",1650,40,"#0b2457");
- box(0,1680,1240,74,"#e85d00");text(APP_URL.slice(8),1730,38,"#fff");
+ const box=(X,Y,W,H,f,r=0)=>{x.fillStyle=f;x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+W,Y,X+W,Y+H,r);x.arcTo(X+W,Y+H,X,Y+H,r);x.arcTo(X,Y+H,X,Y,r);x.arcTo(X,Y,X+W,Y,r);x.fill()};
+ const text=(t,X,y,size,color,weight=700,max=1100,align="center")=>{x.fillStyle=color;x.textAlign=align;x.font=`${weight} ${size}px Poppins,Arial,sans-serif`;x.fillText(t,X,y,max)};
+ const bg=x.createLinearGradient(0,0,1240,330);bg.addColorStop(0,"#0b2457");bg.addColorStop(1,"#1a4a9c");
+ box(0,0,1240,1754,"#fff7f0");box(0,0,1240,340,bg);
+ x.globalAlpha=.12;box(1010,-110,340,340,"#fff",170);box(-100,190,240,240,"#fff",120);x.globalAlpha=1;
+ text("GharBaithe  |  Har Kaam, Aapke Ghar",620,70,36,"#ffb980",600);
+ text(w.name,620,170,82,"#fff",800);
+ box(320,205,600,66,"#e85d00",33);text(w.cat,620,250,36,"#fff",700,560);
+ const p=await img(w.pic),k=Math.max(1100/p.width,440/p.height),sw=1100/k,sh=440/k;
+ box(58,308,1124,464,"#fff",36);x.save();box(70,320,1100,440,"#fff",28);x.clip();x.drawImage(p,(p.width-sw)/2,(p.height-sh)/2,sw,sh,70,320,1100,440);x.restore();
+ box(250,790,740,90,"#0b2457",45);text("Call: "+w.phone,620,852,50,"#fff",800,680);
+ let line="",y=922;for(const word of [w.address,w.town,w.city].join(", ").split(" ")){if(line&&line.length+word.length>66){text(line,620,y,28,"#475467",500);y+=36;line=""}line+=(line?" ":"")+word}text(line,620,y,28,"#475467",500);
+ text("GharBaithe app ke features",620,1086,40,"#0b2457",800);
+ ["Ghar baithe booking","Home service aur shop visit","Technician ki live location","Call aur WhatsApp ek tap par","Pehli 3 services par 30% tak off","Customer support chat"].forEach((t,i)=>{const X=i%2?630:70,Y=1112+Math.floor(i/2)*92;box(X,Y,540,78,"#fff",20);box(X+16,Y+15,48,48,"#e85d00",24);text("\u2713",X+40,Y+50,32,"#fff",800,40);text(t,X+80,Y+49,28,"#101828",600,444,"left")});
+ box(70,1392,1100,286,bg,32);box(92,1402,266,266,"#fff",16);
+ x.imageSmoothingEnabled=false;x.drawImage(await img(QR),95,1405,260,260);
+ text("Scan karein",400,1480,64,"#fff",800,740,"left");
+ text("aur GharBaithe app download karein",400,1540,36,"#fff",600,740,"left");
+ text("Electrician, plumber, AC technician aur mazeed",400,1610,30,"#ffb980",500,740,"left");
+ box(0,1694,1240,60,"#e85d00");text(APP_URL.slice(8),620,1736,36,"#fff");
  return c;
 }
 function pdf(c){
