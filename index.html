@@ -107,6 +107,146 @@ function drawChat(){
 }
 const AREAS={"Karachi":"Gulshan-e-Iqbal,Gulistan-e-Jauhar,Scheme 33,Safoora,Sohrab Goth,North Nazimabad,Nazimabad,North Karachi,New Karachi,Surjani Town,Gulberg,Federal B Area,Liaquatabad,Orangi Town,Mominabad,Manghopir,Baldia Town,SITE,Keamari,Maripur,Mauripur,Lyari,Saddar,Clifton,DHA / Defence,PECHS,Bahadurabad,Jamshed Town,Garden,Soldier Bazaar,Lines Area,Mehmoodabad,Chanesar Town,Korangi,Landhi,Shah Faisal Colony,Model Colony,Malir,Malir Cantt,Gadap Town,Ibrahim Hyderi,Bin Qasim,Gulshan-e-Hadeed,Steel Town,Bahria Town Karachi".split(","),"Lahore":"Ravi Town,Shalimar Town,Wagha Town,Aziz Bhatti Town,Data Gunj Bakhsh Town,Gulberg,Samanabad,Iqbal Town,Nishtar Town,Allama Iqbal Town,Model Town,Garden Town,Faisal Town,Johar Town,Township,Green Town,Wapda Town,Valencia,DHA,Cantt,Askari,Bahria Town,Raiwind,Thokar Niaz Baig,Sabzazar,Ichhra,Muslim Town,Anarkali,Walled City,Mughalpura,Harbanspura,Baghbanpura,Shahdara,Badami Bagh,Kot Lakhpat,Ferozepur Road,Lake City".split(","),"Hyderabad":"Latifabad,Qasimabad,Hyderabad City,Hyderabad Rural (Taluka),Saddar,Cantonment,Hirabad,Unit 2 Latifabad,Autobhan Road,Citizen Colony,Gulistan-e-Sarmast,Hali Road,Paretabad,Tando Wali Muhammad,Tando Yousuf,Market Tower,Heerabad,Phuleli,Hussainabad,Gari Khata,Tando Jam,Kotri (nearby),SITE Area".split(","),"Islamabad":"E-7,E-11,F-6,F-7,F-8,F-10,F-11,G-5,G-6,G-7,G-8,G-9,G-10,G-11,G-13,G-14,G-15,H-8,H-13,I-8,I-9,I-10,I-11,I-14,I-16,B-17,D-12,Blue Area,Bani Gala,Bhara Kahu,Tarlai,Chak Shahzad,Park Road,PWD,Soan Garden,Ghauri Town,Koral,Sihala,Rawat,Golra,Tarnol,DHA Islamabad,Bahria Town,Gulberg Greens,Margalla Town".split(","),"Multan":"Multan City,Multan Cantt,Saddar,Shah Rukn-e-Alam Colony,Gulgasht Colony,Bosan Road,New Multan,Mumtazabad,Shah Shams,Wapda Town,DHA Multan,Model Town,Officers Colony,Zakariya Town,Vehari Chowk,Chungi No. 9,Hussain Agahi,Delhi Gate,Haram Gate,Bohar Gate,Lohari Gate,Pak Gate,Shershah Road,Suraj Miani,Qasim Bela,Qadirpur Ran,Makhdoom Rashid,Shujabad,Jalalpur Pirwala".split(","),"Mansehra":"Mansehra City,Shinkiari,Baffa,Dhodial,Khaki,Ichrian,Attar Shisha,Lari Adda,Abbottabad Road,Shahrah-e-Resham,Ghazikot Township,Dab,Datta,Jabori,Balakot,Garhi Habibullah,Oghi,Darband,Phulra,Lassan Nawab,Pakhal,Kaghan,Naran".split(",")};
 const OTHER="Other area";
+`Peshawar:Saddar,Hayatabad,University Town,Gulbahar,Hashtnagri,Warsak Road,Ring Road,Badaber,Mathra,Chamkani
+Rawalpindi:Saddar,Satellite Town,Raja Bazaar,Chaklala,Westridge,Adiala Road,Peshawar Road,Gulzar-e-Quaid,Taxila,Wah Cantt,Gujar Khan,Kahuta,Kallar Syedan,Kotli Sattian,Murree
+Faisalabad:D Ground,Peoples Colony,Madina Town,Jinnah Colony,Ghulam Muhammad Abad,Susan Road,Samanabad,Jaranwala,Samundri,Tandlianwala,Chak Jhumra
+Gujranwala:Satellite Town,Model Town,Peoples Colony,Kamoke,Nowshera Virkan,Wazirabad
+Quetta:Cantt,Satellite Town,Jinnah Town,Sariab,Brewery Road,Airport Road,Kuchlak,Hazara Town
+Sialkot:Cantt,Sadar,Daska,Pasrur,Sambrial
+Gujrat:Kharian,Sarai Alamgir,Lalamusa,Jalalpur Jattan
+Jhelum:Dina,Sohawa,Pind Dadan Khan
+Chakwal:Talagang,Choa Saidan Shah,Kallar Kahar
+Attock:Hazro,Fateh Jang,Hassan Abdal,Pindi Gheb,Jand
+Sargodha:Bhalwal,Shahpur,Sillanwali,Kot Momin,Sahiwal Tehsil,Bhera
+Khushab:Jauharabad,Noorpur Thal,Quaidabad
+Mianwali:Isakhel,Piplan,Kalabagh
+Bhakkar:Darya Khan,Kallur Kot,Mankera
+Jhang:Shorkot,Ahmadpur Sial,18-Hazari
+Toba Tek Singh:Gojra,Kamalia,Pir Mahal
+Chiniot:Lalian,Bhawana,Chenab Nagar
+Sheikhupura:Muridke,Ferozewala,Safdarabad,Sharaqpur
+Nankana Sahib:Shahkot,Sangla Hill
+Kasur:Pattoki,Chunian,Kot Radha Kishan
+Okara:Depalpur,Renala Khurd
+Sahiwal:Chichawatni
+Pakpattan:Arifwala
+Vehari:Burewala,Mailsi
+Khanewal:Mian Channu,Kabirwala,Jahanian
+Lodhran:Dunyapur,Kahror Pacca
+Bahawalpur:Ahmadpur East,Yazman,Hasilpur,Khairpur Tamewali
+Bahawalnagar:Chishtian,Haroonabad,Fort Abbas,Minchinabad
+Rahim Yar Khan:Sadiqabad,Khanpur,Liaquatpur
+Muzaffargarh:Alipur,Jatoi,Kot Addu
+Layyah:Karor Lal Esan,Chaubara
+Dera Ghazi Khan:Taunsa,Kot Chutta
+Rajanpur:Jampur,Rojhan
+Narowal:Shakargarh,Zafarwal
+Hafizabad:Pindi Bhattian
+Mandi Bahauddin:Phalia,Malakwal
+Sukkur:New Sukkur,Rohri,Pano Aqil,Salehpat
+Larkana:Ratodero,Dokri,Bakrani
+Shaheed Benazirabad (Nawabshah):Sakrand,Daur,Qazi Ahmed
+Mirpur Khas:Digri,Kot Ghulam Muhammad,Jhuddo
+Jacobabad:Thul,Garhi Khairo
+Shikarpur:Lakhi,Khanpur,Garhi Yasin
+Kashmore:Kandhkot,Tangwani
+Ghotki:Mirpur Mathelo,Daharki,Ubauro
+Khairpur:Gambat,Ranipur,Kot Diji
+Naushahro Feroze:Moro,Kandiaro,Mehrabpur,Bhiria
+Sanghar:Shahdadpur,Tando Adam,Khipro,Sinjhoro
+Dadu:Johi,Mehar,Khairpur Nathan Shah
+Jamshoro:Kotri,Sehwan,Manjhand
+Matiari:Hala,Saeedabad
+Tando Allahyar:Chambar,Jhando Mari
+Tando Muhammad Khan:Bulri Shah Karim,Tando Ghulam Hyder
+Badin:Matli,Talhar,Golarchi,Tando Bago
+Thatta:Mirpur Sakro,Ghorabari
+Sujawal:Jati,Mirpur Bathoro
+Umerkot:Kunri,Samaro,Pithoro
+Tharparkar:Mithi,Islamkot,Chachro,Diplo,Nagarparkar
+Qambar Shahdadkot:Qambar,Shahdadkot,Warah,Miro Khan
+Abbottabad:Havelian,Nathia Gali
+Haripur:Ghazi,Khanpur,Hattar
+Mardan:Takht Bhai,Katlang,Rustam
+Swabi:Topi,Lahor,Razar
+Nowshera:Pabbi,Jehangira,Akora Khattak
+Charsadda:Tangi,Shabqadar
+Swat:Mingora,Saidu Sharif,Matta,Kabal,Bahrain,Kalam
+Buner:Daggar
+Shangla:Alpuri,Besham
+Malakand:Batkhela,Dargai
+Dir:Timergara,Upper Dir,Chakdara
+Chitral:Drosh,Booni
+Kohat:Lachi
+Hangu:Thall
+Karak:Takht-e-Nasrati
+Bannu:Domel
+Lakki Marwat:Naurang
+Dera Ismail Khan:Paharpur,Kulachi,Paroa
+Tank:Jandola
+Kohistan:Dassu,Pattan
+Battagram:Allai
+Torghar:Judba
+Bajaur:Khar
+Mohmand:Ghalanai
+Khyber:Landi Kotal,Jamrud,Bara
+Orakzai:Kalaya
+Kurram:Parachinar,Sadda
+North Waziristan:Miran Shah,Mir Ali
+South Waziristan:Wana
+Gwadar:Pasni,Ormara,Jiwani
+Turbat (Kech):Tump,Mand
+Panjgur:
+Khuzdar:Wadh,Nal
+Lasbela:Uthal,Bela
+Hub:Gadani
+Kalat:
+Mastung:
+Awaran:
+Kharan:
+Washuk:Besima
+Chagai:Dalbandin,Taftan,Nok Kundi
+Nushki:
+Pishin:Barshore
+Chaman:
+Killa Abdullah:Gulistan
+Killa Saifullah:Muslim Bagh
+Zhob:
+Sherani:
+Loralai:
+Duki:
+Musakhel:
+Barkhan:
+Ziarat:
+Harnai:
+Sibi:Lehri
+Kachhi:Dhadar,Mach
+Jhal Magsi:Gandawah
+Nasirabad:Dera Murad Jamali
+Jaffarabad:Dera Allah Yar
+Sohbatpur:
+Dera Bugti:Sui
+Kohlu:
+Gilgit:Jutial,Danyor
+Skardu:Shigar
+Hunza:Aliabad,Karimabad
+Nagar:
+Ghizer:Gahkuch
+Astore:
+Diamer:Chilas
+Ghanche:Khaplu
+Kharmang:
+Muzaffarabad:Garhi Dupatta
+Mirpur (AJK):Dadyal
+Kotli:Sehnsa
+Bhimber:Samahni,Barnala
+Poonch:Rawalakot,Hajira
+Bagh:Dhirkot
+Haveli:Forward Kahuta
+Sudhnoti:Pallandri
+Neelum:Athmuqam,Sharda
+Jhelum Valley:Hattian Bala
+Other city:`.split("\n").forEach(r=>{const[c,a]=r.split(":");AREAS[c]||=["City centre",...(a?a.split(","):[])]});
 const opts=(l,v,first)=>`<option value="">${first}</option>`+(v&&!l.includes(v)?[v,...l]:l).map(x=>`<option ${x===v?"selected":""}>${E(x)}</option>`).join("");
 const areaSel=(p,c,t,cf,tf)=>`<select id="${p}c" aria-label="City">${opts(Object.keys(AREAS),c,cf)}</select><select id="${p}t" aria-label="Area or town" ${c?"":"disabled"}>${opts(c?[...(AREAS[c]||[]),OTHER]:[],t,tf)}</select>`;
 let city="",town="";try{[city="",town=""]=JSON.parse(localStorage.getItem("gbArea"))||[]}catch(e){}
@@ -205,6 +345,35 @@ async function heroView(v){
  const msg=encodeURIComponent("Join GharBaithe as a technician. Use my Hero code "+h.code+" in the partner form.");
  app.innerHTML=`<div class="hcard">Your Hero code<strong>${E(h.code)}</strong><div class="row"><button class="ghost" data-do="copy" data-code="${E(h.code)}">Copy code</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${msg}">Share on WhatsApp</a></div></div><div class="stats"><div><b>${n*PTS}</b>Total points</div><div><b>${n}</b>Approved partners</div></div><div class="card"><b>${E(h.name)}</b><p class="mute">${E(h.phone)}<br>${E(h.address)}</p>Points are added after admin approves a partner.</div>`;
 }
+const APP_URL="https://gharbaitheapp.vercel.app",QR="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXgAAAF4AQAAAAB25t8LAAAEqklEQVR42u2cQW7bVhCGvyHZUosAVNBNFy2oRRfdpQcoQOUEyVF6gpK6SW/QExSh0B6gAbrpIgANdN1SQBdkQvHv4j1KiuPaUWInZvC4kunfT8S8N//MPzO0ibOuiIAP+A+HR+PxY5OKojPVmaQWJAnS4xEuFew5Z/wgGqDursWXkqQB2EdcZHurerMK4CJBDVBIksabnqcK9r89fHsmfnnl3QRgt4T8hfN5+ljbJy0gbINBCvQLyP4J9p873s7C5xoh3VvZyqqdWanhrOcJ/n67+PPteeN+mS1gaxGbfICLRbD/p4BPXRJ3YZ9R+Nj+6HnCZgVl7X7OTvg/6xB7nxBgYrfkqY8X1RZ8zqdg/1niN2ZmlgCpbN1HbPMRiEXuD8fWzMyim/knCfa8d/gKePIydVtZ1IdfjVQXh/3KHvngoZOrSadPI6XPJ1Wnp5Bg/7npdyfVyQcnzUj9jWyAvEO1v1mfqd/rYP9bwa/ee3/r+C/I97/6HF2Uaig1QD7le5kgHvz+1g++BKLv/deLmlwVsSqAvIOiFTyIwn7NLv+f/L1sQOqQOihaU5W586A6lep0BCzw+Qz5fIRsfOiC+0mdLmsOIl1OqJ/wuf1dEbvaHpjqbOSH5ZUcFOx/D/H19fxf4f3d5W9+69tYFbHUgGpMaoO/z9TfeUDZwNODz0ffuPw8SlVVjL8DP/+7hlJopNRA2cTyHOH8vdRAKYlconAsEvo1s8MnmNg91GaFiX4hehkZsPtCm9WLRIC2BuxiTetHwZ6z0mvfuo8NQKxnZHJcXnuSr30g93ye/eHCvj8h6/pyXD8mCsH+M8TvEmBvkIqik62RqdlblWuq2dnb9FuDPc/uh95ev/Vtnqe3pJ56cktgt2BjC2z9ecVJvT3z8T3veAW+hAPQDl4T2o8AVoX9naW+G471usLrdzdr4+u1dSpVN+v36sPXH+7P+us73q/6nZ4nOfyVtcfm+yLit6++TiAeDGwERSArK6/fVRFlhzIt6cAv3x2PTPCvWft7KelQm69TebmOIwF1SO00U/WW6y+C/e+Tfge12SuXo6dSkw6ULZRNPDqC7yilUz1eZe2xt5p30cSHhj8o1T3g20v4c/PP6I6f5x7Er+SyfY71GafvXH1eUpX5DuvUb61DfX7Gem1TSJsV5mZv+giQmXle3i6xdXr0F9d6q6Y5HbrpuEz9u06e06ObykPnPf9wJn7u63+c85D1pmZv0Ntx3maXQN5PN2OpVdBrM4zvJ1cdj69xuQv4saTWtNUb9fZVYifS4NQHFqDlR49fAf9+78uo8+32zM1TuXnpVL4ee65+v/V5jHB+3qH/Ms3U9QtIR4NoZBdBJuynRgaI/jQfPlH+dp39A//PBt+9pt8nqd740ZqiBTJNvXd3FW14P27u+D6i2EV6vDTpuZmtYlH4+gzZ8Ob6AswRwPKUBBZ3wucBfyd6QdcIFDtoNuKBi5WR/4kVtdguW92n+vOnvr/tmfjlNXrN12PzDlhg6/QlmyWQ+yH5x8v/Xb9oBYtLx2Qd+u+zw6+vy+fl52n9+++FFObr5qrXkqukvCQ9O7z0UhzuWfh/HQH/CeH/AxZH59wvtVHmAAAAAElFTkSuQmCC";
+let shop;
+const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function poster(w){
+ const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1240;c.height=1754;
+ const box=(X,Y,W,H,f)=>{x.fillStyle=f;x.fillRect(X,Y,W,H)};
+ const text=(t,y,size,color,weight=700)=>{x.fillStyle=color;x.textAlign="center";x.font=`${weight} ${size}px Poppins,Arial,sans-serif`;x.fillText(t,620,y,1120)};
+ box(0,0,1240,1754,"#fff");box(0,0,1240,330,"#0b2457");box(0,330,1240,14,"#e85d00");
+ text("GharBaithe",95,52,"#ff7a1a");text(w.name,200,86,"#fff");text(w.cat,280,44,"#fff",500);
+ const p=await img(w.pic),k=Math.max(1080/p.width,500/p.height),sw=1080/k,sh=500/k;
+ x.drawImage(p,(p.width-sw)/2,(p.height-sh)/2,sw,sh,80,385,1080,500);
+ text("Call: "+w.phone,965,58,"#0b2457");
+ let line="",y=1025;for(const word of [w.address,w.town,w.city].join(", ").split(" ")){if(line&&line.length+word.length>58){text(line,y,32,"#475467",500);y+=44;line=""}line+=(line?" ":"")+word}text(line,y,32,"#475467",500);
+ x.imageSmoothingEnabled=false;x.drawImage(await img(QR),395,1160,450,450);
+ text("Scan to download the GharBaithe app",1650,40,"#0b2457");
+ box(0,1680,1240,74,"#e85d00");text(APP_URL.slice(8),1730,38,"#fff");
+ return c;
+}
+function pdf(c){
+ const jpg=atob(c.toDataURL("image/jpeg",.92).split(",")[1]),draw="q 595 0 0 842 0 0 cm /P Do Q";
+ const objs=["<</Type/Catalog/Pages 2 0 R>>","<</Type/Pages/Kids[3 0 R]/Count 1>>","<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</P 4 0 R>>>>/Contents 5 0 R>>",`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n${jpg}\nendstream`,`<</Length ${draw.length}>>stream\n${draw}\nendstream`];
+ let out="%PDF-1.4\n";const at=objs.map((o,i)=>{const n=out.length;out+=`${i+1} 0 obj\n${o}\nendobj\n`;return n});
+ const start=out.length;out+=`xref\n0 6\n0000000000 65535 f \n${at.map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${start}\n%%EOF`;
+ return new Blob([Uint8Array.from(out,ch=>ch.charCodeAt(0))],{type:"application/pdf"});
+}
+async function savePoster(type){
+ const c=await poster(shop),blob=type==="pdf"?pdf(c):await new Promise(ok=>c.toBlob(ok,"image/png"));
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="shop-poster."+type;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);say("Poster downloaded");
+}
 async function render(){
  nav();bar();const v=view;
  try{
@@ -225,7 +394,7 @@ async function render(){
  if(v==="partner"){
   const s=await F.getDoc(F.doc(db,"partners",user.uid)),w=s.data()||{};if(view!==v)return;pic=w.pic||"";
   if(w.status==="pending"&&!edit){app.innerHTML=`<div class="card wait"><div class="spin"></div><h2>Waiting for admin approval</h2><p class="mute">Your request has been sent. This screen updates by itself when the admin decides.</p><p><b>${E(w.name)}</b><br>${E(w.cat)}<br>${E(w.phone)}</p><button class="full ghost" data-do="edit">Edit details</button></div>`;return}
-  app.innerHTML=`<div class="card"><h2>${s.exists()?"Your profile: "+E(w.status):"Register as a partner"}</h2><input id="wn" placeholder="Name / shop name" maxlength="60" value="${E(w.name)}"><select id="wc">${CATS.map(c=>`<option ${w.cat===c[1]?"selected":""}>${c[1]}</option>`).join("")}</select><select id="wcity" aria-label="City">${opts(Object.keys(AREAS),w.city,"Select city")}</select><select id="wtown" aria-label="Area or town" ${w.city?"":"disabled"}>${opts(w.city?[...AREAS[w.city],OTHER]:[],w.town,"Select area / town")}</select><select id="wm" aria-label="Service type">${Object.entries(MODES).map(([k,t])=>`<option value="${k}" ${modeOf(w)===k?"selected":""}>${t}</option>`).join("")}</select><textarea id="wa" placeholder="Shop address" maxlength="200">${E(w.address)}</textarea><input id="wp" placeholder="03XXXXXXXXX" maxlength="11" value="${E(w.phone)}"><input id="wh" placeholder="Volunteer Hero code (optional)" aria-label="Volunteer Hero code, optional" maxlength="9" autocapitalize="characters" value="${E(w.hero)}"><label>Shop photo<input id="wf" type="file" accept="image/*"></label><p class="mute">Shown to customers after admin approval. Editing needs approval again.</p><button class="full" data-do="apply">Submit for approval</button></div>`;return;
+  shop=w;app.innerHTML=(w.status==="approved"?'<div class="card"><h2>Your shop poster</h2><p class="mute">Print it or share it. Customers scan the QR to get the app.</p><div class="row"><button data-do="poster" data-type="pdf">Download PDF</button><button class="ghost" data-do="poster" data-type="png">Download image</button></div></div>':"")+`<div class="card"><h2>${s.exists()?"Your profile: "+E(w.status):"Register as a partner"}</h2><input id="wn" placeholder="Name / shop name" maxlength="60" value="${E(w.name)}"><select id="wc">${CATS.map(c=>`<option ${w.cat===c[1]?"selected":""}>${c[1]}</option>`).join("")}</select><select id="wcity" aria-label="City">${opts(Object.keys(AREAS),w.city,"Select city")}</select><select id="wtown" aria-label="Area or town" ${w.city?"":"disabled"}>${opts(w.city?[...AREAS[w.city],OTHER]:[],w.town,"Select area / town")}</select><select id="wm" aria-label="Service type">${Object.entries(MODES).map(([k,t])=>`<option value="${k}" ${modeOf(w)===k?"selected":""}>${t}</option>`).join("")}</select><textarea id="wa" placeholder="Shop address" maxlength="200">${E(w.address)}</textarea><input id="wp" placeholder="03XXXXXXXXX" maxlength="11" value="${E(w.phone)}"><input id="wh" placeholder="Volunteer Hero code (optional)" aria-label="Volunteer Hero code, optional" maxlength="9" autocapitalize="characters" value="${E(w.hero)}"><label>Shop photo<input id="wf" type="file" accept="image/*"></label><p class="mute">Shown to customers after admin approval. Editing needs approval again.</p><button class="full" data-do="apply">Submit for approval</button></div>`;return;
  }
  if(v==="bookings"){
   const get=k=>rows(F.query(F.collection(db,"bookings"),F.where(k,"==",user.uid)));
@@ -267,6 +436,7 @@ document.addEventListener("click",async e=>{
   else if(d.do==="share"){sharing=true;last=0;bar();if(pos)await send(true);locate();beat=setInterval(()=>send(true),60000);say("Sharing while this app stays open")}
   else if(d.do==="stop")await stopShare();
   else if(d.do==="msg"){const text=val("mt");if(!text)return;await F.addDoc(F.collection(db,"messages"),{uid:isAdmin?chatWith:user.uid,from:isAdmin?"admin":"customer",text,at:Date.now()});$("#mt").value="";if(demo)watchChat()}
+  else if(d.do==="poster")await savePoster(d.type);
   else if(d.do==="copy"){try{await navigator.clipboard.writeText(d.code);say("Code copied")}catch(e){say("Press and hold the code to copy it")}}
   else if(d.do==="hero"){const h={name:val("hn").trim(),phone:val("hp").trim(),address:val("ha").trim()};if(!h.name||!h.address||!okPhone(h.phone))return say("Enter your name, address and a valid 11 digit number");let code;do code=newCode();while((await F.getDoc(F.doc(db,"heroCodes",code))).exists());await F.setDoc(F.doc(db,"heroCodes",code),{uid:user.uid});await F.setDoc(F.doc(db,"heroes",user.uid),{...h,code,at:Date.now()});say("Your Hero code is ready");await render()}
   else if(d.do==="prof"){const c={name:val("cn"),phone:val("cm"),email:val("ce"),city:val("cc"),area:val("ct"),address:val("ca")};if(!c.name||!okPhone(c.phone))return say("Enter your name and a valid 11 digit number");await F.setDoc(F.doc(db,"profiles",user.uid),c);say("Profile saved")}
